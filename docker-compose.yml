@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: product-aggregator
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - LOGGING_LEVEL_COM_EXAMPLE_AGGREGATOR=INFO
+    restart: unless-stopped
